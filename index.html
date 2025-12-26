@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Server Availability Report</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+        <link rel="stylesheet" href="css/style.css" type="text/css" />
+    </head>
+    <body>
+        <div class="report">
+            <header class="report__header">
+                <h1 class="report__title">Server Availability Report</h1>
+                <div class="report__timestamp" id="lastUpdateTimestamp">Last updated: Just now</div>
+            </header>
+
+            <section class="report__summary">
+                <div class="stat-card">
+                    <div class="stat-card__title">Total Servers</div>
+                    <div class="stat-card__value" id="totalServersCount">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card__title">Healthy (Up)</div>
+                    <div class="stat-card__value stat-card__value--success" id="healthyServersCount">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card__title">Critical (Down)</div>
+                    <div class="stat-card__value stat-card__value--danger" id="downServersCount">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card__title">Avg. Availability</div>
+                    <div class="stat-card__value" id="avgAvailability">0%</div>
+                </div>
+            </section>
+
+            <section class="report__controls search-bar">
+                <input type="text" id="searchInput" class="search-bar__input" placeholder="Search servers by name or IP..." />
+            </section>
+
+            <main class="server-table">
+                <table class="server-table__table">
+                    <thead>
+                        <tr>
+                            <th class="server-table__head-cell">Server Name</th>
+                            <th class="server-table__head-cell">IP Address</th>
+                            <th class="server-table__head-cell">Status</th>
+                            <th class="server-table__head-cell">Uptime (30d)</th>
+                            <th class="server-table__head-cell">CPU Usage, %</th>
+                            <th class="server-table__head-cell">RAM Usage, %</th>
+                            <th class="server-table__head-cell">Disk Usage, %</th>
+                            <th class="server-table__head-cell">OS</th>
+                            <th class="server-table__head-cell">Location</th>
+                            <th class="server-table__head-cell">Last Seen</th>
+                        </tr>
+                    </thead>
+                    <tbody id="serverTableBody">
+                    </tbody>
+                </table>
+            </main>
+        </div>
+
+        <script src="js/script.js"></script>
+    </body>
+</html>
